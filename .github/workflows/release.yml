@@ -11,6 +11,10 @@ permissions:
 
 jobs:
   release:
+    # Upstream's changesets + npm pipeline for @baruchiro/paperless-mcp. In this fork it can
+    # only fail (Actions may not open PRs here, and the npm package isn't ours); the image
+    # Trevor runs comes from Docker Publish, which runs on every push to main by itself.
+    if: github.repository == 'baruchiro/paperless-mcp'
     runs-on: ubuntu-latest
     permissions:
       contents: write
